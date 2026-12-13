@@ -1,0 +1,44 @@
+# 가상환경
+.venv/
+venv/
+
+# Python 캐시
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# 환경변수
+.env
+
+# 원본 및 가공 데이터
+data/raw/*
+data/processed/*
+
+# OS 및 IDE
+.DS_Store
+Thumbs.db
+.vscode/
+
+# ---- 아래는 4단계 초안에서 더한 줄 ----
+
+# 데이터: 원본·가공본은 올리지 않는다(data/README.md). 설명 문서와 합성 예시만 올린다.
+data/*
+!data/README.md
+!data/sample/
+*.parquet
+*.csv
+!data/sample/*.csv
+*.tar.gz
+*.zip
+
+# 모델 바이너리: best_model.joblib 크기를 본 뒤 정한다(models/README.md).
+# 50 MiB 이상이라 GitHub Releases에 둘 때만 아래 두 줄의 #을 뗀다.
+# *.joblib
+# *.pkl
+# 12/13 확인: best_model.joblib은 5.14 MiB라 저장소(models/)에 넣는다. 위 두 줄은 주석으로 둔다.
+
+# 비밀값
+.streamlit/secrets.toml
+
+# 개인 경로가 들어 있는 실행 기록
+*.inputs.json

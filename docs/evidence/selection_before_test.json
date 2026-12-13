@@ -1,0 +1,113 @@
+{
+  "criterion": "mean development Macro F1, tie breaker mean AP",
+  "selected": {
+    "method": "Stack",
+    "group": "B7",
+    "folds": 3,
+    "macro_f1": 0.6847351554629776,
+    "ap": 0.6518407771846835
+  },
+  "candidate_groups": [
+    "B3",
+    "B5",
+    "B6",
+    "B7"
+  ],
+  "per_method": {
+    "HGB": {
+      "method": "HGB",
+      "group": "B7",
+      "folds": 3,
+      "macro_f1": 0.6842137455450622,
+      "ap": 0.6508007570891622
+    },
+    "RF": {
+      "method": "RF",
+      "group": "B7",
+      "folds": 3,
+      "macro_f1": 0.6813981504342784,
+      "ap": 0.64603041179035
+    },
+    "LR": {
+      "method": "LR",
+      "group": "B7",
+      "folds": 3,
+      "macro_f1": 0.6827118498840825,
+      "ap": 0.6465163738811249
+    },
+    "MLP": {
+      "method": "MLP",
+      "group": "B5",
+      "folds": 3,
+      "macro_f1": 0.6803104540294186,
+      "ap": 0.6440501134354505
+    },
+    "DeepMean": {
+      "method": "DeepMean",
+      "group": "B5",
+      "folds": 3,
+      "macro_f1": 0.6817590796564316,
+      "ap": 0.6468151773412546
+    },
+    "TreeDeepMean": {
+      "method": "TreeDeepMean",
+      "group": "B7",
+      "folds": 3,
+      "macro_f1": 0.6845022722140207,
+      "ap": 0.6514987292937381
+    },
+    "AllMean": {
+      "method": "AllMean",
+      "group": "B7",
+      "folds": 3,
+      "macro_f1": 0.684624597308161,
+      "ap": 0.6517348350243624
+    },
+    "Stack": {
+      "method": "Stack",
+      "group": "B7",
+      "folds": 3,
+      "macro_f1": 0.6847351554629776,
+      "ap": 0.6518407771846835
+    }
+  },
+  "fixed_comparators": [
+    [
+      "AllMean",
+      "B7"
+    ],
+    [
+      "DeepMean",
+      "B5"
+    ],
+    [
+      "HGB",
+      "B5"
+    ],
+    [
+      "HGB",
+      "B7"
+    ],
+    [
+      "LR",
+      "B7"
+    ],
+    [
+      "MLP",
+      "B5"
+    ],
+    [
+      "RF",
+      "B7"
+    ],
+    [
+      "Stack",
+      "B7"
+    ],
+    [
+      "TreeDeepMean",
+      "B7"
+    ]
+  ],
+  "test_opened": false
+}

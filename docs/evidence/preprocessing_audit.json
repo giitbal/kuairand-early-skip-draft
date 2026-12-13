@@ -1,0 +1,139 @@
+{
+  "input_files": [
+    "log_standard_4_08_to_4_21_1k.csv",
+    "log_standard_4_22_to_5_08_1k.csv",
+    "video_features_basic_1k.csv"
+  ],
+  "raw_scope": {
+    "warmup": {
+      "duration_zero": 410438,
+      "eda_length_ge_5s_play_positive": 3722399,
+      "eda_play_lt_2000": 934228,
+      "eda_play_lt_3000": 1328323,
+      "eda_play_lt_5000": 1748440,
+      "missing_selected_field": 0,
+      "negative_play_or_duration": 0,
+      "play_and_duration_zero": 122376,
+      "play_greater_than_positive_duration": 759609,
+      "play_zero": 1039033,
+      "zero_play_tab0": 943124
+    },
+    "standard": {
+      "duration_zero": 527205,
+      "eda_length_ge_5s_play_positive": 4964012,
+      "eda_play_lt_2000": 1294357,
+      "eda_play_lt_3000": 1823707,
+      "eda_play_lt_5000": 2382325,
+      "missing_selected_field": 0,
+      "negative_play_or_duration": 0,
+      "play_and_duration_zero": 144255,
+      "play_greater_than_positive_duration": 1009521,
+      "play_zero": 1299243,
+      "tied_after_dedup": 6508319,
+      "timestamp_batches": 1152518,
+      "zero_play_tab0": 1187590
+    }
+  },
+  "source": {
+    "warmup": {
+      "eligible": 3696435,
+      "exact_duplicates": 34562,
+      "raw": 5055984,
+      "unlabeled": 1324987
+    },
+    "standard": {
+      "eligible": 4917894,
+      "exact_duplicates": 59662,
+      "raw": 6657061,
+      "unlabeled": 1679505
+    }
+  },
+  "analysis_users": 1000,
+  "metadata": {
+    "before_join": 4917894,
+    "matched_id": 4917894,
+    "with_metadata": 4917836,
+    "future_upload": 0,
+    "after_join": 4917894
+  },
+  "splits": {
+    "train": {
+      "rows": 3110962,
+      "skips": 1118344,
+      "users": 996,
+      "utc8": [
+        "2022-04-21T23:01:34.007000+08:00",
+        "2022-05-02T23:59:59.321000+08:00"
+      ],
+      "null_counts": {
+        "duration_ms": 0,
+        "tab": 0,
+        "hour_utc8": 0,
+        "prev_mean_play_ms": 1080625,
+        "prev_skip_rate": 1080625,
+        "prev_gap_ms": 55,
+        "recent5_skip_rate": 74,
+        "session_prior_events": 0,
+        "video_type": 52,
+        "first_tag": 52,
+        "upload_age_days": 52,
+        "user_past_skip_rate": 74,
+        "session_past_skip_rate": 486587,
+        "user_past_n": 0,
+        "session_past_n": 0
+      }
+    },
+    "validation": {
+      "rows": 910075,
+      "skips": 338709,
+      "users": 977,
+      "utc8": [
+        "2022-05-03T00:00:03.521000+08:00",
+        "2022-05-05T23:59:56.100000+08:00"
+      ],
+      "null_counts": {
+        "duration_ms": 0,
+        "tab": 0,
+        "hour_utc8": 0,
+        "prev_mean_play_ms": 314827,
+        "prev_skip_rate": 314827,
+        "prev_gap_ms": 5,
+        "recent5_skip_rate": 22,
+        "session_prior_events": 0,
+        "video_type": 4,
+        "first_tag": 4,
+        "upload_age_days": 4,
+        "user_past_skip_rate": 22,
+        "session_past_skip_rate": 139220,
+        "user_past_n": 0,
+        "session_past_n": 0
+      }
+    },
+    "test": {
+      "rows": 896857,
+      "skips": 335925,
+      "users": 977,
+      "utc8": [
+        "2022-05-06T00:00:01.250000+08:00",
+        "2022-05-08T23:52:09.022000+08:00"
+      ],
+      "null_counts": {
+        "duration_ms": 0,
+        "tab": 0,
+        "hour_utc8": 0,
+        "prev_mean_play_ms": 308736,
+        "prev_skip_rate": 308736,
+        "prev_gap_ms": 0,
+        "recent5_skip_rate": 0,
+        "session_prior_events": 0,
+        "video_type": 2,
+        "first_tag": 2,
+        "upload_age_days": 2,
+        "user_past_skip_rate": 0,
+        "session_past_skip_rate": 136259,
+        "user_past_n": 0,
+        "session_past_n": 0
+      }
+    }
+  }
+}

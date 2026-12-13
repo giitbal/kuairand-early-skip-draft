@@ -1,0 +1,18 @@
+# 앱 배포용 최소 목록 (Streamlit Community Cloud, Python 3.12)
+# - 앱과 추론 코드(src/best_model.py)가 부르는 패키지만 버전을 고정한다.
+# - streamlit·pandas는 팀 requirements.txt(12/11, pip freeze)의 값을 옮겼다.
+# - 모델 계산에 쓰는 패키지(scikit-learn, numpy, scipy, pyarrow, joblib, threadpoolctl)는
+#   모델을 저장한 환경과 같게 고정했다(src/requirements.txt, docs/evidence/test_results.json).
+#   scikit-learn은 다른 버전에서 저장한 모델을 불러오는 것을 지원하지 않는다.
+#   12/13 이 목록 그대로 Python 3.12 새 환경을 만들어 모델을 불러왔고, 추론 검증 기록과 점수가 같았다.
+# - src/best_model.py는 src/modeling.py와 src/preprocess.py를 불러온다. 앱은 src/를 import 경로에 넣는다.
+# - jupyter류와 Windows 전용 패키지(pywinpty 등)는 넣지 않는다. 노트북 환경은 Colab을 쓴다.
+# - 앱이 그래프 패키지(altair, plotly, matplotlib 등)를 쓰면 앱 담당이 여기에 더한다.
+streamlit==1.68.0
+pandas==3.1.2
+scikit-learn==1.7.2
+numpy==2.3.5
+scipy==1.18.1
+pyarrow==22.0.0
+joblib==1.6.0
+threadpoolctl==3.8.0

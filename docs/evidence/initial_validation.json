@@ -1,0 +1,57 @@
+{
+  "train": 500000,
+  "eligible_after_completion_cutoff": 3110614,
+  "validation": 910075,
+  "baseline_ap": 0.37217701837760625,
+  "records": [
+    {
+      "model": "HistGradientBoosting",
+      "group": "B0",
+      "ap": 0.4319720422207346,
+      "seconds": 1.7261587920074817
+    },
+    {
+      "model": "HistGradientBoosting",
+      "group": "B1",
+      "ap": 0.6040500706515283,
+      "seconds": 2.1745332919963403
+    },
+    {
+      "model": "HistGradientBoosting",
+      "group": "B2",
+      "ap": 0.6226644275007628,
+      "seconds": 2.32726074999664
+    },
+    {
+      "model": "HistGradientBoosting",
+      "group": "B3",
+      "ap": 0.6283384341976146,
+      "seconds": 3.509560541002429
+    },
+    {
+      "model": "HistGradientBoosting",
+      "group": "B4",
+      "ap": 0.6492738279578897,
+      "seconds": 3.566085166996345
+    },
+    {
+      "model": "HistGradientBoosting",
+      "group": "B5",
+      "ap": 0.6565181555131312,
+      "seconds": 3.769987374995253
+    },
+    {
+      "model": "LogisticRegression",
+      "group": "B5",
+      "ap": 0.6496792998981142,
+      "seconds": 2.8941416250017937
+    },
+    {
+      "model": "RandomForest",
+      "group": "B5",
+      "ap": 0.6509533104460979,
+      "seconds": 13.612750916989171
+    }
+  ],
+  "test_opened": false
+}
