@@ -8,7 +8,7 @@
 ## 한눈에 보기
 
 | 항목 | 내용 |
-| --- | --- |
+| :---: | :---: |
 | 데이터 | KuaiRand-1K (KuaiRand의 사용자 1,000명 판) |
 | 배포처 | [Zenodo 레코드 10439422](https://zenodo.org/records/10439422) |
 | 라이선스 | 표기가 두 가지다. [아래 6절](#6-distribution-배포와-라이선스) |
@@ -65,7 +65,7 @@ tar -xzvf KuaiRand-1K.tar.gz
 ## 6. Distribution (배포와 라이선스)
 
 | 채널 | 라이선스 표기 | 확인 |
-| --- | --- | --- |
+| :---: | :---: | :---: |
 | Zenodo 레코드(배포 파일이 있는 곳) | CC BY 4.0 (`cc-by-4.0`) | Zenodo 레코드 API(2026-12-13 조회) |
 | KuaiRand GitHub 저장소 `LICENSE` | CC BY-SA 4.0 | GitHub 저장소 README 배지와 LICENSE(2026-12-13 조회) |
 
@@ -86,7 +86,7 @@ tar -xzvf KuaiRand-1K.tar.gz
 ### 일반 추천 로그 `log_standard_*.csv`
 
 | 열 | 뜻 | 형식 | 이 프로젝트에서 |
-| --- | --- | --- | --- |
+| :---: | :---: | :---: | :---: |
 | `user_id` | 사용자 ID. 원문 설명은 "The ID of the video."로 적혀 있는데, 오기로 보인다 | int64 | 이력 집계 단위. 모델 입력에는 없음 |
 | `video_id` | 영상 ID | int64 | 영상 메타데이터와 잇는 키. 모델 입력에는 없음 |
 | `date` | 상호작용 날짜 | int64 | 모델 입력에는 없음 |
@@ -110,7 +110,7 @@ tar -xzvf KuaiRand-1K.tar.gz
 ### 영상 기본 정보 `video_features_basic_1k.csv`
 
 | 열 | 뜻 | 형식 | 이 프로젝트에서 |
-| --- | --- | --- | --- |
+| :---: | :---: | :---: | :---: |
 | `video_id` | 영상 ID | int64 | 로그와 잇는 키 |
 | `author_id` | 영상 작성자 ID | int64 | 모델 입력에 없음 |
 | `video_type` | 영상 유형(NORMAL 또는 AD) | str | 입력 `video_type` |

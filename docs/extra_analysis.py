@@ -99,7 +99,7 @@ def table_intervals(d):
         ("점수 상위 10% 실제 스킵률", f"{sel[2]:.2f}%", f"{100 * d['top_hit'] / d['top_n']:.2f}%",
          interval(100 * top), "{:.2f}%"),
     ]
-    out = ["| 지표 | 결과서 값 | 혼동행렬로 다시 계산 | 95% 구간(근사) |", "| --- | ---: | ---: | ---: |"]
+    out = ["| 지표 | 결과서 값 | 혼동행렬로 다시 계산 | 95% 구간(근사) |", "| :---: | :---: | :---: | :---: |"]
     for name, reported, again, (lo, hi), fmt in rows:
         out.append(f"| {name} | {reported} | {again} | {fmt.format(lo)} ~ {fmt.format(hi)} |")
     return out
@@ -115,7 +115,7 @@ def signed(x, fmt):
 def table_differences(d):
     sel = d["test"][("스태킹 · 사전 선정", "B7")]
     out = ["| 비교 대상 | 피처 | AP 차이 | Macro F1 차이 | 상위 10% 실제 스킵률 차이 |",
-           "| --- | --- | ---: | ---: | ---: |"]
+           "| :---: | :---: | :---: | :---: | :---: |"]
     for (name, group), (ap, f1, top) in d["test"].items():
         if name.startswith("스태킹") or top is None:
             continue
@@ -129,7 +129,7 @@ def table_costs(d):
     per = 1000 / d["total"]
     out = ["| 미탐 비용 ÷ 오탐 비용(가정) | 지금 임계값의 판정 | 모두 조치 | 아무것도 안 함 | 가장 낮은 것 "
            "| 보정된 확률이라면 이론 임계값 |",
-           "| ---: | ---: | ---: | ---: | --- | ---: |"]
+           "| :---: | :---: | :---: | :---: | :---: | :---: |"]
     for r in COST_RATIOS:
         model = (d["fp"] + r * d["fn"]) * per
         everyone = neg * per
@@ -140,7 +140,7 @@ def table_costs(d):
 
 
 def table_crosscheck(d):
-    out = ["| 값 | 전처리 결과서 | 학습 결과서 | 차이 |", "| --- | ---: | ---: | ---: |",
+    out = ["| 값 | 전처리 결과서 | 학습 결과서 | 차이 |", "| :---: | :---: | :---: | :---: |",
            f"| 학습 후보(전처리) / 학습 가능 행(학습) | {d['candidates']:,} | {d['trainable']:,} "
            f"| {d['candidates'] - d['trainable']:,} |"]
     for name, a, b in d["pairs"]:

@@ -4,6 +4,7 @@
 > - 링크 5개를 저장소 위치로 바꿨다: `preprocessing_report.md` → `../docs/전처리_결과서.md`, `training_report.md` → `../docs/학습_결과서.md`, `best_model.joblib` → `../models/best_model.joblib`, `evidence/inference_checks.json` → `../docs/evidence/inference_checks.json`, `evidence/` → `../docs/evidence/`.
 > - 본문의 `preprocessing_report.md`·`training_report.md`는 각각 [전처리 결과서](../docs/전처리_결과서.md)·[학습 결과서](../docs/학습_결과서.md)다. 저장소의 전처리 결과서는 제출본이라, 묶음판과 달리 35행에 3초 기준의 논문 근거가 더해져 있다.
 > - 본문 명령은 묶음 폴더 하나에 모든 파일이 있을 때 기준이다. 이 저장소에서는 모델이 `models/`에 있으므로, 이 폴더(`src/`)에서 실행할 때 `--model ../models/best_model.joblib`을 붙인다. 예: `python -B best_model.py --model ../models/best_model.joblib --input example_input.json`
+> - 표 2개를 가운데 정렬로 바꿨다(구분 줄만).
 > - 이 폴더의 `requirements.txt`는 묶음의 학습·재현 환경이다. 앱 배포용은 저장소 맨 위 [`requirements.txt`](../requirements.txt)다.
 
 ## 프로젝트 계획
@@ -11,7 +12,7 @@
 일반 추천 영상이 노출된 시점에, 시청 초반에 스킵될 위험이 큰 후보를 선별하는 이진 분류 실습이다. 예측 단위는 영상 로그 한 건이다. 길이·재생시간이 모두 양수인 영상에서 `play_time_ms < min(3000, duration_ms)`일 때 조기 스킵으로 정의한다.
 
 | 단계 | 계획과 검토 기준 |
-| --- | --- |
+| :---: | :---: |
 | 데이터와 EDA | KuaiRand-1K의 일반 추천 로그 2개와 기본 영상 메타데이터를 사용한다. 기록 시각 동률, 중복, 재생시간·길이의 0값, 초과 재생, 결측과 출처를 확인한다. |
 | 피처와 누수 통제 | 예측 시점의 영상 맥락과 확인 가능한 과거 반응을 사용한다. 중복을 제거하고 같은 사용자·시각을 묶는다. 날짜순으로 학습·조정·평가를 분리한다. |
 | 모델 비교 | 무정보 점수와 HGB + B5를 비교 기준으로 둔다. 기존 HGB, 로지스틱 회귀, Random Forest, MLP 및 4개 결합 방식을 같은 시간순 개발 폴드에서 비교한다. |
@@ -26,7 +27,7 @@
 ## 제출 자료
 
 | 산출물 | 파일 |
-| --- | --- |
+| :---: | :---: |
 | ① 인공지능 데이터 전처리 결과서 | [preprocessing_report.md](../docs/전처리_결과서.md) |
 | ② 인공지능 학습 결과서 | [training_report.md](../docs/학습_결과서.md) |
 | ③ 학습된 인공지능 모델 | [best_model.joblib](../models/best_model.joblib), [로딩·추론 코드](best_model.py), [추론 검증](../docs/evidence/inference_checks.json) |
