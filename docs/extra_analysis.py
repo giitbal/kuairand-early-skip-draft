@@ -22,7 +22,10 @@ COST_RATIOS = (0.5, 1, 2, 5)   # 미탐 비용 ÷ 오탐 비용. 가정값이다
 
 
 def read(name):
-    return (HERE / name).read_text(encoding="utf-8").replace("**", "")
+    # 사본의 GitHub 화면용 표시(<br>, \~, <strong>)를 되돌린 뒤 굵게 표시를 뺀다(12/13)
+    text = (HERE / name).read_text(encoding="utf-8")
+    text = text.replace("<br>", " ").replace("\\~", "~").replace("<strong>", "").replace("</strong>", "")
+    return text.replace("**", "")
 
 
 def number(text):
@@ -127,8 +130,8 @@ def table_differences(d):
 def table_costs(d):
     neg = d["tn"] + d["fp"]
     per = 1000 / d["total"]
-    out = ["| 미탐 비용 ÷ 오탐 비용(가정) | 지금 임계값의 판정 | 모두 조치 | 아무것도 안 함 | 가장 낮은 것 "
-           "| 보정된 확률이라면 이론 임계값 |",
+    out = ["| 미탐 비용 ÷<br>오탐 비용(가정) | 지금 임계값의 판정 | 모두 조치 | 아무것도 안 함 | 가장 낮은 것 "
+           "| 보정된 확률이라면<br>이론 임계값 |",   # <br>: GitHub 화면 폭에 표가 들어가게(12/13)
            "| :---: | :---: | :---: | :---: | :---: | :---: |"]
     for r in COST_RATIOS:
         model = (d["fp"] + r * d["fn"]) * per

@@ -12,8 +12,8 @@
 | 데이터 | KuaiRand-1K (KuaiRand의 사용자 1,000명 판) |
 | 배포처 | [Zenodo 레코드 10439422](https://zenodo.org/records/10439422) |
 | 라이선스 | 표기가 두 가지다. [아래 6절](#6-distribution-배포와-라이선스) |
-| 이 프로젝트가 쓴 파일 | `log_standard_4_08_to_4_21_1k.csv`, `log_standard_4_22_to_5_08_1k.csv`, `video_features_basic_1k.csv` |
-| 쓰지 않은 파일 | `log_random_4_22_to_5_08_1k.csv`(무작위 노출 기록), `user_features_1k.csv`, `video_features_statistic_1k.csv` |
+| 이 프로젝트가 쓴 파일 | `log_standard_4_08_to_4_21_1k.csv`,<br>`log_standard_4_22_to_5_08_1k.csv`, `video_features_basic_1k.csv` |
+| 쓰지 않은 파일 | `log_random_4_22_to_5_08_1k.csv`(무작위 노출 기록),<br>`user_features_1k.csv`, `video_features_statistic_1k.csv` |
 | 분석용 로그(직접 확인) | 사용자 1,000명, 6,657,061행 |
 
 ## 받는 법
@@ -48,7 +48,7 @@ tar -xzvf KuaiRand-1K.tar.gz
 ## 3. Collection process (수집)
 
 - 제작자 설명(공개 자료 기준): Kuaishou 앱의 추천 기록에서 모았다. 무작위 노출 단계에서는 추천된 영상이 같은 확률로 후보 풀의 무작위 영상으로 바뀔 수 있었고, 최종 결과에서 약 0.37%의 상호작용이 바뀌었다.
-- 기간: 일반 추천 로그는 2022년 4월 8일~4월 21일, 4월 22일~5월 8일의 두 파일이다(파일 이름과 제작자 설명 기준).
+- 기간: 일반 추천 로그는 2022년 4월 8일\~4월 21일, 4월 22일\~5월 8일의 두 파일이다(파일 이름과 제작자 설명 기준).
 - 수집 동의 절차, 정책별 표본 추출의 세부, 기록 누락 여부: 데이터시트 작성자가 모름.
 
 ## 4. Preprocessing / cleaning / labeling (가공)
@@ -67,7 +67,7 @@ tar -xzvf KuaiRand-1K.tar.gz
 | 채널 | 라이선스 표기 | 확인 |
 | :---: | :---: | :---: |
 | Zenodo 레코드(배포 파일이 있는 곳) | CC BY 4.0 (`cc-by-4.0`) | Zenodo 레코드 API(2026-12-13 조회) |
-| KuaiRand GitHub 저장소 `LICENSE` | CC BY-SA 4.0 | GitHub 저장소 README 배지와 LICENSE(2026-12-13 조회) |
+| KuaiRand GitHub 저장소 `LICENSE` | CC BY-SA 4.0 | GitHub 저장소 README 배지와<br>LICENSE(2026-12-13 조회) |
 
 - 두 표기 가운데 어느 쪽이 우선하는지는 이 데이터시트가 단정하지 않는다.
 - 이 저장소는 원본을 다시 배포하지 않는다. 출처와 인용만 적는다.
@@ -87,25 +87,27 @@ tar -xzvf KuaiRand-1K.tar.gz
 
 | 열 | 뜻 | 형식 | 이 프로젝트에서 |
 | :---: | :---: | :---: | :---: |
-| `user_id` | 사용자 ID. 원문 설명은 "The ID of the video."로 적혀 있는데, 오기로 보인다 | int64 | 이력 집계 단위. 모델 입력에는 없음 |
-| `video_id` | 영상 ID | int64 | 영상 메타데이터와 잇는 키. 모델 입력에는 없음 |
+| `user_id` | 사용자 ID. 원문 설명은 "The ID of the video."로<br>적혀 있는데, 오기로 보인다 | int64 | 이력 집계 단위.<br>모델 입력에는 없음 |
+| `video_id` | 영상 ID | int64 | 영상 메타데이터와 잇는 키.<br>모델 입력에는 없음 |
 | `date` | 상호작용 날짜 | int64 | 모델 입력에는 없음 |
 | `hourmin` | 상호작용 시각(원문 표기 "format: HHSS") | int64 | 모델 입력에는 없음 |
-| `time_ms` | 상호작용 시각(밀리초 타임스탬프) | int64 | 기록 시각: 시간순 정렬·분할, 기록 간격, 현지 시간대 `hour_utc8` |
-| `is_click` | 이진 신호. 두 칸 화면에서는 클릭, 한 칸 화면에서는 유효 재생 | int64 | 모델 입력·라벨에 없음 |
+| `time_ms` | 상호작용 시각(밀리초 타임스탬프) | int64 | 기록 시각: 시간순 정렬·분할,<br>기록 간격,<br>현지 시간대 `hour_utc8` |
+| `is_click` | 이진 신호. 두 칸 화면에서는 클릭,<br>한 칸 화면에서는 유효 재생 | int64 | 모델 입력·라벨에 없음 |
 | `is_like` | 좋아요를 눌렀는지 | int64 | 모델 입력·라벨에 없음 |
 | `is_follow` | 작성자를 팔로우했는지 | int64 | 모델 입력·라벨에 없음 |
 | `is_comment` | 댓글을 썼는지 | int64 | 모델 입력·라벨에 없음 |
 | `is_forward` | 영상을 전달했는지 | int64 | 모델 입력·라벨에 없음 |
 | `is_hate` | 싫어요를 표시했는지 | int64 | 모델 입력·라벨에 없음 |
 | `long_view` | 이진 신호. 오래 본 경우(기준은 원문 참고) | int64 | 모델 입력·라벨에 없음 |
-| `play_time_ms` | 사용자의 시청 시간(밀리초) | int64 | 재생시간: 조기 스킵 라벨과 과거 반응 이력. 현재 영상의 값은 입력에서 뺌 |
-| `duration_ms` | 영상 길이(밀리초) | int64 | 입력 `duration_ms`, 짧은 영상의 라벨 기준 |
+| `play_time_ms` | 사용자의 시청 시간(밀리초) | int64 | 재생시간:<br>조기 스킵 라벨과 과거 반응 이력.<br>현재 영상의 값은 입력에서 뺌 |
+| `duration_ms` | 영상 길이(밀리초) | int64 | 입력 `duration_ms`,<br>짧은 영상의 라벨 기준 |
 | `profile_stay_time` | 작성자 프로필에 머문 시간 | int64 | 모델 입력·라벨에 없음 |
 | `comment_stay_time` | 댓글 창에 머문 시간 | int64 | 모델 입력·라벨에 없음 |
 | `is_profile_enter` | 작성자 프로필에 들어갔는지 | int64 | 모델 입력·라벨에 없음 |
-| `is_rand` | 무작위 개입으로 노출된 영상인지 | int64 | 결과서는 일반 추천 기록만 썼다. 결과서에는 거른 방법이 없다. 전처리 코드는 일반 추천 로그 파일 두 개(`log_standard_*`)만 읽고([`src/preprocess.py`](../src/preprocess.py)의 `FILES`), 학습 코드는 피처 표에 `is_rand`가 참인 행이 하나라도 있으면 멈춘다([`src/train.py`](../src/train.py)의 `table`) |
-| `tab` | 상호작용이 일어난 장면(추천 화면, 앱 첫 화면 등). 원문 범위 [0,14] | int64 | 화면 코드: 입력 `tab` |
+| `is_rand` | 무작위 개입으로 노출된 영상인지 | int64 | 결과서는 일반 추천 기록만 썼다.<br>거른 방법은 표 아래에 적었다 |
+| `tab` | 상호작용이 일어난 장면(추천 화면, 앱 첫 화면 등).<br>원문 범위 [0,14] | int64 | 화면 코드: 입력 `tab` |
+
+`is_rand`를 거른 방법은 결과서에 없다. 전처리 코드는 일반 추천 로그 파일 두 개(`log_standard_*`)만 읽고([`src/preprocess.py`](../src/preprocess.py)의 `FILES`), 학습 코드는 피처 표에 `is_rand`가 참인 행이 하나라도 있으면 멈춘다([`src/train.py`](../src/train.py)의 `table`).
 
 ### 영상 기본 정보 `video_features_basic_1k.csv`
 
@@ -114,10 +116,10 @@ tar -xzvf KuaiRand-1K.tar.gz
 | `video_id` | 영상 ID | int64 | 로그와 잇는 키 |
 | `author_id` | 영상 작성자 ID | int64 | 모델 입력에 없음 |
 | `video_type` | 영상 유형(NORMAL 또는 AD) | str | 입력 `video_type` |
-| `upload_dt` | 업로드 날짜 | str | 입력 `upload_age_days`(노출일 기준 업로드 경과일) |
+| `upload_dt` | 업로드 날짜 | str | 입력 `upload_age_days`(노출일<br>기준 업로드 경과일) |
 | `upload_type` | 업로드 방식 | str | 모델 입력에 없음 |
 | `visible_status` | 지금 앱에서 보이는 상태 | int | 모델 입력에 없음 |
-| `video_duration` | 영상 길이(밀리초) | Int64 | 모델 입력에 없음(길이는 로그의 `duration_ms`를 씀) |
+| `video_duration` | 영상 길이(밀리초) | Int64 | 모델 입력에 없음(길이는<br>로그의 `duration_ms`를 씀) |
 | `server_width`, `server_height` | 서버에 저장된 영상의 가로·세로 | int64 | 모델 입력에 없음 |
 | `music_id`, `music_type` | 배경음악 ID와 유형 | int64 | 모델 입력에 없음 |
 | `tag` | 영상의 주요 범주(라벨) 목록 | str | 입력 `first_tag`(첫 태그) |
