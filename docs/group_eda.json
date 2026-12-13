@@ -1,0 +1,376 @@
+{
+ "source": "src/preprocess.py 출력 train.parquet (UTC+8 2022-05-03 0시 이전, 검증·테스트 구간 제외)",
+ "rows": 3110962,
+ "skips": 1118344,
+ "first_time_ms": 1650553294007,
+ "last_time_ms": 1651507199321,
+ "groups": {
+  "duration": [
+   {
+    "label": "7초 이하",
+    "rows": 202404,
+    "skips": 78252
+   },
+   {
+    "label": "7초 초과 ~ 18초",
+    "rows": 983274,
+    "skips": 374227
+   },
+   {
+    "label": "18초 초과 ~ 30초",
+    "rows": 326219,
+    "skips": 123837
+   },
+   {
+    "label": "30초 초과 ~ 1분",
+    "rows": 408550,
+    "skips": 150367
+   },
+   {
+    "label": "1분 초과 ~ 3분",
+    "rows": 799256,
+    "skips": 254419
+   },
+   {
+    "label": "3분 초과",
+    "rows": 391259,
+    "skips": 137242
+   }
+  ],
+  "tab": [
+   {
+    "label": "tab=1",
+    "rows": 2568601,
+    "skips": 943916
+   },
+   {
+    "label": "tab=4",
+    "rows": 283943,
+    "skips": 74122
+   },
+   {
+    "label": "tab=2",
+    "rows": 130703,
+    "skips": 56217
+   },
+   {
+    "label": "tab=0",
+    "rows": 81468,
+    "skips": 16464
+   },
+   {
+    "label": "tab=6",
+    "rows": 39873,
+    "skips": 25081
+   },
+   {
+    "label": "그 밖(10개 코드)",
+    "rows": 6374,
+    "skips": 2544
+   }
+  ],
+  "hour": [
+   {
+    "label": "0~5시",
+    "rows": 267786,
+    "skips": 86696
+   },
+   {
+    "label": "6~11시",
+    "rows": 697770,
+    "skips": 241106
+   },
+   {
+    "label": "12~17시",
+    "rows": 973071,
+    "skips": 357969
+   },
+   {
+    "label": "18~23시",
+    "rows": 1172335,
+    "skips": 432573
+   }
+  ],
+  "hour24": [
+   {
+    "label": "0",
+    "rows": 83897,
+    "skips": 27562
+   },
+   {
+    "label": "1",
+    "rows": 51580,
+    "skips": 15951
+   },
+   {
+    "label": "2",
+    "rows": 32272,
+    "skips": 10121
+   },
+   {
+    "label": "3",
+    "rows": 26816,
+    "skips": 8225
+   },
+   {
+    "label": "4",
+    "rows": 27394,
+    "skips": 8713
+   },
+   {
+    "label": "5",
+    "rows": 45827,
+    "skips": 16124
+   },
+   {
+    "label": "6",
+    "rows": 76828,
+    "skips": 24911
+   },
+   {
+    "label": "7",
+    "rows": 100901,
+    "skips": 31885
+   },
+   {
+    "label": "8",
+    "rows": 114985,
+    "skips": 39669
+   },
+   {
+    "label": "9",
+    "rows": 123605,
+    "skips": 43681
+   },
+   {
+    "label": "10",
+    "rows": 137437,
+    "skips": 49017
+   },
+   {
+    "label": "11",
+    "rows": 144014,
+    "skips": 51943
+   },
+   {
+    "label": "12",
+    "rows": 166394,
+    "skips": 60057
+   },
+   {
+    "label": "13",
+    "rows": 155946,
+    "skips": 55521
+   },
+   {
+    "label": "14",
+    "rows": 149451,
+    "skips": 54726
+   },
+   {
+    "label": "15",
+    "rows": 157581,
+    "skips": 59765
+   },
+   {
+    "label": "16",
+    "rows": 163555,
+    "skips": 60901
+   },
+   {
+    "label": "17",
+    "rows": 180144,
+    "skips": 66999
+   },
+   {
+    "label": "18",
+    "rows": 187499,
+    "skips": 71321
+   },
+   {
+    "label": "19",
+    "rows": 199106,
+    "skips": 73353
+   },
+   {
+    "label": "20",
+    "rows": 216628,
+    "skips": 81393
+   },
+   {
+    "label": "21",
+    "rows": 229571,
+    "skips": 86287
+   },
+   {
+    "label": "22",
+    "rows": 198364,
+    "skips": 72677
+   },
+   {
+    "label": "23",
+    "rows": 141167,
+    "skips": 47542
+   }
+  ],
+  "user_past_skip_rate": [
+   {
+    "label": "0 이상 0.2 미만",
+    "rows": 698829,
+    "skips": 104279
+   },
+   {
+    "label": "0.2 이상 0.4 미만",
+    "rows": 1314179,
+    "skips": 403007
+   },
+   {
+    "label": "0.4 이상 0.6 미만",
+    "rows": 759717,
+    "skips": 375142
+   },
+   {
+    "label": "0.6 이상 0.8 미만",
+    "rows": 289551,
+    "skips": 192660
+   },
+   {
+    "label": "0.8 이상 1 이하",
+    "rows": 48612,
+    "skips": 43232
+   },
+   {
+    "label": "이력 없음",
+    "rows": 74,
+    "skips": 24
+   }
+  ],
+  "prev_skip_rate": [
+   {
+    "label": "모두 스킵(1)",
+    "rows": 210064,
+    "skips": 128888
+   },
+   {
+    "label": "일부 스킵(0과 1 사이)",
+    "rows": 1339328,
+    "skips": 515279
+   },
+   {
+    "label": "스킵 없음(0)",
+    "rows": 480945,
+    "skips": 90817
+   },
+   {
+    "label": "알 수 없음(결측)",
+    "rows": 1080625,
+    "skips": 383360
+   }
+  ],
+  "video_type": [
+   {
+    "label": "NORMAL",
+    "rows": 3091313,
+    "skips": 1110714
+   },
+   {
+    "label": "AD",
+    "rows": 19340,
+    "skips": 7536
+   },
+   {
+    "label": "UNKNOWN",
+    "rows": 257,
+    "skips": 76
+   },
+   {
+    "label": "없음",
+    "rows": 52,
+    "skips": 18
+   }
+  ],
+  "upload_age": [
+   {
+    "label": "0~1일",
+    "rows": 1532902,
+    "skips": 567260
+   },
+   {
+    "label": "2~7일",
+    "rows": 660441,
+    "skips": 233095
+   },
+   {
+    "label": "8~30일",
+    "rows": 409715,
+    "skips": 144565
+   },
+   {
+    "label": "31~365일",
+    "rows": 507828,
+    "skips": 173390
+   },
+   {
+    "label": "366일 이상",
+    "rows": 24,
+    "skips": 16
+   },
+   {
+    "label": "없음",
+    "rows": 52,
+    "skips": 18
+   }
+  ]
+ },
+ "medians": [
+  {
+   "name": "duration_ms",
+   "label": "영상 길이(ms)",
+   "skip": 28080.0,
+   "keep": 34966.0,
+   "missing": 0
+  },
+  {
+   "name": "prev_mean_play_ms",
+   "label": "직전 묶음 평균 재생시간(ms)",
+   "skip": 5638.5,
+   "keep": 13293.667,
+   "missing": 1080625
+  },
+  {
+   "name": "prev_gap_ms",
+   "label": "이전 기록과의 간격(ms)",
+   "skip": 56238.0,
+   "keep": 124705.0,
+   "missing": 55
+  },
+  {
+   "name": "recent5_skip_rate",
+   "label": "최근 5개 유효 영상 스킵률",
+   "skip": 0.5,
+   "keep": 0.275,
+   "missing": 74
+  },
+  {
+   "name": "user_past_skip_rate",
+   "label": "사용자 과거 스킵률",
+   "skip": 0.4221,
+   "keep": 0.2846,
+   "missing": 74
+  },
+  {
+   "name": "session_prior_events",
+   "label": "현재 세션의 앞선 로그 수",
+   "skip": 60.0,
+   "keep": 35.0,
+   "missing": 0
+  },
+  {
+   "name": "upload_age_days",
+   "label": "업로드 경과일",
+   "skip": 1.0,
+   "keep": 2.0,
+   "missing": 52
+  }
+ ]
+}

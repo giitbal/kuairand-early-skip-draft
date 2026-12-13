@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
-"""결과서 값으로 계산한 추가 분석(docs/추가분석.md의 표)을 다시 만든다.
+"""결과서 밖에서 계산한 추가 분석(docs/추가분석.md의 표)을 다시 만든다.
 
-입력은 같은 폴더의 결과서 사본 두 개(학습_결과서.md, 전처리_결과서.md)뿐이다.
+입력은 모두 이 저장소 안에 있다.
+- 1~4절: 같은 폴더의 결과서 사본 두 개(학습_결과서.md, 전처리_결과서.md)
+- 5절: 결과서 묶음의 개발 폴드 기록(evidence/development.json, evidence/selection_before_test.json)
+- 6절: group_eda.py가 원본으로 다시 만든 학습 구간 피처 표에서 센 group_eda.json
 행 단위 예측 파일은 쓰지 않는다. 필요한 패키지는 numpy 하나다.
 
     python docs/extra_analysis.py          # 표를 화면에 찍는다
     python docs/extra_analysis.py --write  # docs/추가분석.md의 표 구간을 바꿔 쓴다
 """
 import argparse
+import json
 import re
 from pathlib import Path
 
@@ -179,8 +183,78 @@ def render():
         "### 4. 결과서 두 개 사이의 값 대조",
         "",
         *table_crosscheck(d),
+        "",
+        "### 5. 개발 폴드별 안정성",
+        "",
+        *table_folds(),
+        "",
+        "### 6. 학습 구간의 스킵·비스킵 차이(원본으로 다시 만든 피처 표)",
+        "",
+        *table_groups(),
     ]
     return "\n".join(parts)
+
+
+def gap(x):
+    if x == 0:
+        return "-"                       # 1위
+    return "0.0001 미만" if x < 0.00005 else f"{x:.4f}"
+
+
+def table_folds():
+    dev = json.loads((HERE / "evidence" / "development.json").read_text(encoding="utf-8"))
+    lock = json.loads((HERE / "evidence" / "selection_before_test.json").read_text(encoding="utf-8"))
+    chosen = (lock["selected"]["method"], lock["selected"]["group"])
+    base = ("HGB", "B5")
+    groups = set(lock["candidate_groups"])
+    out = ["| 폴드 | 평가 시작일 | 스태킹 + B7<br>Macro F1 | 후보 안 순위 | 1위와의 차이 | HGB + B5<br>Macro F1 "
+           "| 스태킹 + B7<br>− HGB + B5 | 스태킹 + B7<br>임계값 |",
+           "| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |"]
+    picks, bases = [], []
+    for fold in dev["folds"]:
+        i = fold["fold"]
+        rows = [r for r in dev["records"] if r["fold"] == i and r["group"] in groups]
+        rows.sort(key=lambda r: (-r["macro_f1"], -r["ap"]))
+        keys = [(r["method"], r["group"]) for r in rows]
+        pick = rows[keys.index(chosen)]
+        ref = next(r for r in dev["records"] if r["fold"] == i and (r["method"], r["group"]) == base)
+        picks.append(pick["macro_f1"])
+        bases.append(ref["macro_f1"])
+        out.append(f"| {i} | {fold['dates_cal_day_eval_start_end'][1]} | {pick['macro_f1']:.4f} "
+                   f"| {keys.index(chosen) + 1} / {len(rows)} | {gap(rows[0]['macro_f1'] - pick['macro_f1'])} "
+                   f"| {ref['macro_f1']:.4f} | {signed(pick['macro_f1'] - ref['macro_f1'], '{:.4f}')} "
+                   f"| {pick['threshold']:.4f} |")
+    out.append(f"| 평균 | - | {np.mean(picks):.4f} | - | - | {np.mean(bases):.4f} "
+               f"| {signed(np.mean(picks) - np.mean(bases), '{:.4f}')} | - |")
+    wins = sum(p > b for p, b in zip(picks, bases))
+    out += ["", f"순위는 피처 단계 {'·'.join(lock['candidate_groups'])}의 후보 {len(rows)}개를 폴드마다 Macro F1(같으면 AP) "
+            f"순으로 줄 세운 것이다. 선정 모델은 폴드 {len(picks)}개 가운데 {wins}개에서 HGB + B5보다 Macro F1이 높았다."]
+    return out
+
+
+def table_groups():
+    eda = json.loads((HERE / "group_eda.json").read_text(encoding="utf-8"))
+    n, overall = eda["rows"], 100 * eda["skips"] / eda["rows"]
+    names = {"duration": "영상 길이", "tab": "화면 코드", "hour": "시간대(UTC+8)",
+             "user_past_skip_rate": "사용자 과거 스킵률", "prev_skip_rate": "직전 묶음 반응",
+             "video_type": "영상 유형", "upload_age": "업로드 경과일"}
+    out = [f"학습 구간 {n:,}건(스킵 {eda['skips']:,}건, {overall:.2f}%)만 셌다. 검증·테스트 구간은 보지 않았다.", "",
+           "| 기준 | 집단 | 행 | 행 비율 | 스킵률 | 전체와의 차이 |",
+           "| :---: | :---: | :---: | :---: | :---: | :---: |"]
+    for key, title in names.items():
+        for j, r in enumerate(eda["groups"][key]):
+            rate = 100 * r["skips"] / r["rows"]
+            out.append(f"| {title if j == 0 else ''} | {r['label']} | {r['rows']:,} | {100 * r['rows'] / n:.2f}% "
+                       f"| {rate:.2f}% | {signed(rate - overall, '{:.2f}')}%p |")
+    small = [f"{names[k]} '{r['label']}'" for k in names for r in eda["groups"][k] if r["rows"] < 100]
+    out += ["", f"행이 100건 미만인 집단({', '.join(small)})의 스킵률은 몇 건으로도 크게 흔들린다.",
+            "", "| 피처 | 스킵 중앙값 | 비스킵 중앙값 | 결측(뺀 행) |", "| :---: | :---: | :---: | :---: |"]
+    for m in eda["medians"]:
+        fmt = "{:,.0f}" if m["name"].endswith("_ms") or m["name"] in ("session_prior_events", "upload_age_days") \
+            else "{:.4f}"
+        out.append(f"| {m['label']} | {fmt.format(m['skip'])} | {fmt.format(m['keep'])} | {m['missing']:,} |")
+    out += ["", '<p align="center"><img src="group_eda.png" alt="학습 구간의 집단별 조기 스킵률"></p>']
+    return out
 
 
 def write(block):
