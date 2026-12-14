@@ -2,7 +2,7 @@
 
 SKN 38기 2차 단위 프로젝트(주제: 가입 고객 이탈 예측) 3팀 저장소다. **추천될 영상 한 건이 시청 초반 3초(3초보다 짧은 영상은 영상 길이) 안에 끝날지**를 추천 시점에 쓸 수 있는 정보로 예측한다.
 
-- 데모 앱: <https://shortform-streamlit.vercel.app>
+- 데모 앱: <https://shortform-skip-dashboard.streamlit.app/#sec-demo>
 - 결과서: [전처리 결과서](docs/전처리_결과서.md) · [학습 결과서](docs/학습_결과서.md)
 - 문서: [모델 카드](models/README.md) · [데이터시트](data/README.md) · [추가 분석(결과서 밖에서 계산)](docs/추가분석.md)
 
@@ -310,7 +310,7 @@ streamlit run app.py
 - 앱이 `src/best_model.py`의 `load_model`·`predict_records`를 그대로 부르면, 위 검증(경계값·예외 입력)을 그대로 물려받는다.
 - Streamlit Community Cloud는 저장소 맨 위나 진입 파일 옆의 `requirements.txt`를 읽고, 기본 Python은 3.12다. 비밀값(`.streamlit/secrets.toml`)은 커밋하지 않는다.
 - 배포는 Streamlit Community Cloud에서 이 저장소의 `app.py`를 진입 파일로, Python 3.12로 한다. 배포한 주소는 맨 위 "데모 앱" 줄에 적는다.
-- 맨 위 "데모 앱" 주소는 같은 앱을 Vercel 컨테이너로 올린 것이다. 쪽 맨 아래 "자료와 참고 문헌"은 [`#sources`](https://shortform-streamlit.vercel.app/#sources)다.
+- 맨 위 "데모 앱" 주소는 같은 앱을 Streamlit Community Cloud에 올린 것이고, "데이터 시연" 절로 바로 열린다. 쪽 맨 아래 "자료와 참고 문헌"은 [`#sources`](https://shortform-skip-dashboard.streamlit.app/#sources)다.
 - 앱 화면에는 점수를 "확률"이 아니라 "보정되지 않은 위험 점수"로 적는다.
 
 ## 12. 활용 방안
